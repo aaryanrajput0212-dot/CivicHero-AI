@@ -29,11 +29,21 @@ app.secret_key = os.getenv("SECRET_KEY", "civichero-2026-secret-key-xyz")
 app.jinja_env.filters['from_json'] = json.loads
 
 # ── Upload Config ──────────────────────────────────
-UPLOAD_FOLDER = os.path.join("static", "uploads")
-ALLOWED_EXTENSIONS = {"png", "jpg", "jpeg", "gif", "webp", "mp4", "mov", "webm"}
-MAX_CONTENT_LENGTH = 50 * 1024 * 1024  # 50MB
+if os.environ.get("VERCEL"):
+    UPLOAD_FOLDER = "/tmp/uploads"
+else:
+    UPLOAD_FOLDER = os.path.join("static", "uploads")
+
+ALLOWED_EXTENSIONS = {
+    "png", "jpg", "jpeg", "gif",
+    "webp", "mp4", "mov", "webm"
+}
+
+MAX_CONTENT_LENGTH = 50 * 1024 * 1024
+
 app.config["UPLOAD_FOLDER"] = UPLOAD_FOLDER
 app.config["MAX_CONTENT_LENGTH"] = MAX_CONTENT_LENGTH
+
 os.makedirs(UPLOAD_FOLDER, exist_ok=True)
 
 
